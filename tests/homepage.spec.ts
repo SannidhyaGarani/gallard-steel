@@ -170,6 +170,15 @@ test.describe("Gallard Steel Limited Homepage", () => {
       expect(overflow).toBe(false);
     }
 
+    // Verify zero overlap between mobile 3D/drawing stage and hero heading
+    const headingBox = await page.getByRole("heading", { name: "Cast with precision. Built to carry." }).boundingBox();
+    const stageBox = await page.locator("#top svg").first().boundingBox();
+    expect(headingBox).not.toBeNull();
+    expect(stageBox).not.toBeNull();
+    if (headingBox && stageBox) {
+      expect(headingBox.y).toBeGreaterThanOrEqual(stageBox.y + stageBox.height - 8);
+    }
+
     // Mobile drawer toggle
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     await expect(page.locator("#mobile-nav-drawer")).toBeVisible();

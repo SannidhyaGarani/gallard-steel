@@ -145,37 +145,18 @@ export function HeroSequence() {
       <div
         className={
           reducedMotion
-            ? "relative min-h-[calc(100vh-4rem)] w-full overflow-hidden engineering-grid-dense"
-            : "sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden engineering-grid-dense"
+            ? "relative flex min-h-[calc(100vh-4rem)] w-full flex-col overflow-hidden engineering-grid-dense md:block"
+            : "sticky top-16 flex h-[calc(100vh-4rem)] w-full flex-col overflow-hidden engineering-grid-dense md:block"
         }
       >
-        {/* Progressive 3D WebGL Canvas */}
-        {webglSupported && sceneReady && (
-          <div className="absolute inset-0">
-            <HeroScene
-              progressRef={progressRef}
-              activeState={activeState}
-              isInView={isInView}
-            />
-          </div>
-        )}
-
-        {/* Immediate First-Paint CAD Drawing Layer & Non-WebGL Still Fallback */}
-        <HeroDrawingPlate
-          activeState={activeState}
-          opacity={drawingOpacity}
-          isFallbackMode={webglSupported === false}
-        />
-
-        {/* Foreground Editorial & Technical HUD */}
-        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
-          {/* Top Metadata Bar */}
-          <div className="flex flex-wrap items-start justify-between gap-4">
+        {/* Top Metadata Bar — flow on mobile, floating top HUD on desktop */}
+        <div className="relative z-20 shrink-0 border-b border-[#9ba3ae]/12 bg-[#0a0c0f]/92 px-4 py-3 md:pointer-events-none md:absolute md:top-0 md:right-0 md:left-0 md:border-b-0 md:bg-transparent md:px-6 md:pt-8 lg:px-10">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-start justify-between gap-2">
             <div>
-              <p className="font-mono text-[11px] tracking-[0.22em] text-[#e85d1a] uppercase">
+              <p className="font-mono text-[10px] tracking-[0.22em] text-[#e85d1a] uppercase sm:text-[11px]">
                 {siteContent.hero.conceptTitle} · {currentState.code} / 07
               </p>
-              <p className="mt-1 font-mono text-xs tracking-[0.14em] text-[#9ba3ae] uppercase">
+              <p className="mt-0.5 font-mono text-[11px] tracking-[0.14em] text-[#9ba3ae] uppercase sm:text-xs">
                 {siteContent.hero.componentName} — {currentState.shortLabel}
               </p>
             </div>
@@ -186,33 +167,59 @@ export function HeroSequence() {
               </span>
             )}
           </div>
+        </div>
 
-          {/* Center-Left Primary Headline & Active State Narration */}
-          <div className="my-auto max-w-2xl">
+        {/* Dedicated 3D / CAD Stage — clean upper frame on mobile (zero text overlap), full-bleed on desktop */}
+        <div className="relative h-[40vh] min-h-[220px] w-full shrink-0 overflow-hidden bg-[#0a0c0f] md:absolute md:inset-0 md:h-full">
+          {/* Progressive 3D WebGL Canvas */}
+          {webglSupported && sceneReady && (
+            <div className="absolute inset-0">
+              <HeroScene
+                progressRef={progressRef}
+                activeState={activeState}
+                isInView={isInView}
+              />
+            </div>
+          )}
+
+          {/* Immediate First-Paint CAD Drawing Layer & Non-WebGL Still Fallback */}
+          <HeroDrawingPlate
+            activeState={activeState}
+            opacity={drawingOpacity}
+            isFallbackMode={webglSupported === false}
+          />
+
+          {/* Subtle bottom fade on mobile stage */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#0a0c0f] to-transparent md:hidden" />
+        </div>
+
+        {/* Editorial Headline & State Narration — dedicated panel below 3D on mobile, left overlay on desktop */}
+        <div className="relative z-10 flex flex-1 flex-col justify-between border-t border-[#9ba3ae]/15 bg-[#0a0c0f] px-4 py-4 md:pointer-events-none md:mx-auto md:h-full md:max-w-[1440px] md:border-t-0 md:bg-transparent md:px-6 md:pt-28 md:pb-10 lg:px-10">
+          <div className="my-auto max-w-xl lg:max-w-2xl">
             {activeState === 0 ? (
               <div className="pointer-events-auto">
-                <h1 className="font-display text-4xl font-bold tracking-[-0.02em] text-[#eceee9] sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+                <h1 className="font-display text-3xl leading-[1.05] font-bold tracking-[-0.02em] text-[#eceee9] sm:text-5xl lg:text-7xl lg:leading-[1.02]">
                   {states[0].headline}
                 </h1>
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#c8d0da] sm:text-base">
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#c8d0da] sm:mt-4 sm:text-base">
                   {states[0].description}
                 </p>
               </div>
             ) : (
-              <div className="pointer-events-auto border-l-2 border-[#e85d1a] bg-[#0a0c0f]/75 py-2 pl-4 backdrop-blur-xs sm:pl-6">
-                <p className="font-mono text-[11px] tracking-[0.18em] text-[#9ba3ae] uppercase">
+              <div className="pointer-events-auto border-l-2 border-[#e85d1a] bg-[#0a0c0f]/80 py-1.5 pl-4 backdrop-blur-xs sm:py-2 sm:pl-6">
+                <p className="font-mono text-[10px] tracking-[0.18em] text-[#9ba3ae] uppercase sm:text-[11px]">
                   STATE {currentState.code} · {currentState.shortLabel}
                 </p>
-                <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.015em] text-[#eceee9] sm:text-4xl">
+                <h2 className="mt-1 font-display text-xl font-bold tracking-[-0.015em] text-[#eceee9] sm:text-3xl lg:text-4xl">
                   {currentState.title}
                 </h2>
-                <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-[#c8d0da] sm:text-base">
+                <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#c8d0da] sm:mt-2.5 sm:text-base">
                   {currentState.description}
                 </p>
                 {activeState === 6 && (
                   <a
                     href={siteContent.hero.ctaHref}
-                    className="mt-5 inline-flex items-center gap-2.5 bg-[#e85d1a] px-5 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-[#0a0c0f] uppercase transition-colors hover:bg-[#ff7a2f]"
+                    className="mt-4 inline-flex items-center gap-2.5 bg-[#e85d1a] px-4 py-2.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#0a0c0f] uppercase transition-colors hover:bg-[#ff7a2f] sm:mt-5 sm:px-5 sm:py-3"
                   >
                     {siteContent.hero.ctaLabel}
                     <ArrowRight className="h-4 w-4" />
@@ -222,14 +229,14 @@ export function HeroSequence() {
             )}
           </div>
 
-          {/* Bottom Bar: Technical Callout + Mobile Rail + Scroll Hint */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="font-mono text-[11px] tracking-[0.16em] text-[#9ba3ae] uppercase">
+          {/* Bottom Bar: Technical Callout + Scroll Hint */}
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-3 pt-2 md:mt-0 md:pt-0">
+            <div className="font-mono text-[10px] tracking-[0.15em] text-[#9ba3ae] uppercase sm:text-[11px]">
               {currentState.technicalNote}
             </div>
 
             {!reducedMotion && activeState === 0 && (
-              <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#c8d0da] uppercase">
+              <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#c8d0da] uppercase sm:text-[11px]">
                 <span>Scroll to cast</span>
                 <ChevronDown className="h-4 w-4 text-[#e85d1a]" />
               </div>
@@ -281,10 +288,10 @@ export function HeroSequence() {
           })}
         </nav>
 
-        {/* Mobile Bottom Process Rail (01–07) */}
+        {/* Mobile Bottom Process Rail (01–07) — in flex flow, never overlaps content */}
         <nav
           aria-label="Casting Process Sequence Mobile"
-          className="absolute right-0 bottom-0 left-0 z-20 flex items-center justify-between border-t border-[#9ba3ae]/15 bg-[#0a0c0f]/92 px-3 py-2 md:hidden"
+          className="relative z-20 flex shrink-0 items-center justify-between border-t border-[#9ba3ae]/15 bg-[#0a0c0f] px-3 py-2 md:hidden"
         >
           {states.map((st, idx) => {
             const isActive = idx === activeState;

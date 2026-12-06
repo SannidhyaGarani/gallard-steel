@@ -485,7 +485,7 @@ function HeroChoreography({
     const p = clamp01(progressRef.current);
     const t = clock.getElapsedTime();
     const isMobile = size.width < 768;
-    const distMult = isMobile ? 1.42 : 1.0;
+    const distMult = isMobile ? 1.24 : 1.0;
 
     // 7 state weight curves across p in [0..1]
     const wireAppear = smoothstep(0.08, 0.16, p) * (1 - smoothstep(0.24, 0.30, p));
@@ -569,6 +569,8 @@ function HeroChoreography({
 
       rootRef.current.rotation.y = baseRotY;
       rootRef.current.rotation.x = baseRotX;
+      // Frame the 3D assembly slightly right on desktop so left editorial text stays clear; center on mobile stage
+      rootRef.current.position.x = isMobile ? 0 : 0.56 * (1 - bogieAppear * 0.55);
     }
 
     const camZ =

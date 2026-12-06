@@ -27,11 +27,12 @@ export function HeroDrawingPlate({
   return (
     <div
       style={{ opacity }}
-      className="pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300"
+      className="pointer-events-none absolute inset-0 flex items-center justify-center p-2 transition-opacity duration-300 md:p-6"
       aria-hidden="true"
     >
       <svg
         viewBox="0 0 1200 720"
+        preserveAspectRatio="xMidYMid meet"
         className="h-full w-full max-w-[1280px] select-none"
         fill="none"
       >
