@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg-graphite: #0a0c0f;
+  --bg-gunmetal: #14181e;
+  --bg-gunmetal-elevated: #1b2028;
+  --border-hairline: rgba(155, 163, 174, 0.16);
+  --border-strong: rgba(196, 204, 214, 0.32);
+  --steel-silver: #9ba3ae;
+  --steel-bright: #c8d0da;
+  --off-white: #eceee9;
+  --molten-orange: #e85d1a;
+  --molten-glow: #ff7a2f;
+  --grid-line: rgba(155, 163, 174, 0.055);
+}
+
+@theme inline {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-graphite);
+  color: var(--off-white);
+  scroll-behavior: auto;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-graphite);
+  color: var(--off-white);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Precision engineering drawing grid background */
+.engineering-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.engineering-grid-dense {
+  background-image:
+    linear-gradient(to right, rgba(155, 163, 174, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 163, 174, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(155, 163, 174, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 163, 174, 0.03) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--molten-orange);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background: var(--molten-orange);
+  color: #0a0c0f;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.625rem 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0c0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a313c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #424c5c;
+}
+
+/* Reduced motion utility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
